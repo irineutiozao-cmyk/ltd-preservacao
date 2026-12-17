@@ -1,0 +1,58 @@
+name: LTD preservation audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/**"
+      - "tests/**"
+      - ".github/workflows/**"
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ltd-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile
+        run: python -m compileall -q tools tests
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Check whether source corpus is attached
+        id: source
+        shell: bash
+        run: |
+          if [ -d dataset/source ] && [ "$(find dataset/source -type f | head -n 1)" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Run read-only corpus audit
+        if: steps.source.outputs.available == 'true'
+        run: python tools/ltd_pipeline.py --source dataset/source --output build/audit
+      - name: Record missing source status
+        if: steps.source.outputs.available != 'true'
+        run: |
+          mkdir -p build/audit
+          printf '%s\n' '# Source not attached' '' 'Code tests passed. The original extracted corpus is not available to this runner, so no corpus-completeness claim is made.' > build/audit/SOURCE_NOT_ATTACHED.md
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: ltd-audit-report
+          path: build/audit/
+          if-no-files-found: error
+          retention-days: 14
