@@ -1,0 +1,68 @@
+name: LTD audit from private object storage
+
+on:
+  workflow_dispatch:
+    inputs:
+      prefix:
+        description: "Object prefix containing the extracted source tree"
+        required: false
+        default: "ltd/source/"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ltd-r2-audit
+  cancel-in-progress: false
+
+jobs:
+  download-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      AWS_ACCESS_KEY_ID: \${{ secrets.LTD_R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: \${{ secrets.LTD_R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      R2_ENDPOINT: \${{ secrets.LTD_R2_ENDPOINT }}
+      R2_BUCKET: \${{ secrets.LTD_R2_BUCKET }}
+      R2_PREFIX: \${{ inputs.prefix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install S3 client
+        run: python -m pip install --disable-pip-version-check awscli
+      - name: Validate storage configuration
+        shell: bash
+        run: |
+          test -n "$AWS_ACCESS_KEY_ID" || { echo "Missing LTD_R2_ACCESS_KEY_ID secret"; exit 2; }
+          test -n "$AWS_SECRET_ACCESS_KEY" || { echo "Missing LTD_R2_SECRET_ACCESS_KEY secret"; exit 2; }
+          test -n "$R2_ENDPOINT" || { echo "Missing LTD_R2_ENDPOINT secret"; exit 2; }
+          test -n "$R2_BUCKET" || { echo "Missing LTD_R2_BUCKET secret"; exit 2; }
+      - name: Download source corpus without modifying remote objects
+        run: |
+          mkdir -p dataset/source
+          aws --endpoint-url "$R2_ENDPOINT" s3 sync "s3://$R2_BUCKET/$R2_PREFIX" dataset/source/ --no-progress
+      - name: Verify non-empty source
+        run: |
+          count=$(find dataset/source -type f | wc -l)
+          test "$count" -gt 0
+          echo "Downloaded files: $count"
+      - name: Compile and test tools
+        run: |
+          python -m compileall -q tools tests
+          python -m unittest discover -s tests -v
+      - name: Run full read-only audit
+        run: python tools/ltd_pipeline.py --source dataset/source --output build/audit
+      - name: Inspect all FMLB tables
+        run: python tools/fmlb_inspect.py dataset/source --output build/fmlb
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: ltd-full-audit-\${{ github.run_number }}
+          path: |
+            build/audit/
+            build/fmlb/
+          if-no-files-found: error
+          retention-days: 30
