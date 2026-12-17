@@ -1,0 +1,18 @@
+# Proprietary source corpus: keep out of Git
+dataset/
+source/
+*.ipa
+*.apk
+*.obb
+*.fmlb
+*.fmlb_unpacked/
+*.pvr
+*.mp3
+*.m4a
+*.caf
+*.bin
+build/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
