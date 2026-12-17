@@ -15,7 +15,7 @@ class PipelineTests(unittest.TestCase):
     def test_fml_directives_and_references(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "sample.fml"
-            p.write_bytes(b"#material\\n#particle\\nhi_BugsBunny anim_run")
+            p.write_bytes(b"#material\n#particle\nhi_BugsBunny anim_run")
             result = inspect_text_fml(p)
             self.assertEqual(result["directives"], {"material": 1, "particle": 1})
             self.assertGreaterEqual(result["references"], 1)
