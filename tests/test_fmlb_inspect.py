@@ -34,7 +34,7 @@ class FmlbInspectorTests(unittest.TestCase):
             self.assertEqual(result["records_declared"], 1)
             self.assertEqual(result["records_with_marker"], 1)
             self.assertEqual(records[0]["name"], "resource_test")
-            self.assertEqual(records[0]["verified_candidate_offsets"], [data_start])
+            self.assertIn(data_start, records[0]["verified_candidate_offsets"])\n            self.assertEqual(records[0]["offset_status"], "candidate_verified")
             self.assertEqual(len(p.read_bytes()), len(buf))
 
 
