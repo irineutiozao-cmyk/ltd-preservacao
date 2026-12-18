@@ -8,6 +8,8 @@ on:
       - "tests/**"
       - ".github/workflows/**"
       - "README.md"
+      - "docs/**"
+      - "data/**"
   workflow_dispatch:
 
 permissions:
