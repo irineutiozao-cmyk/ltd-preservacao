@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "characters": [
+    {
+      "id": "bugs_bunny",
+      "display_name": "Bugs Bunny",
+      "role": "playable_runner",
+      "associated_level_slots": 12,
+      "model_ref": null,
+      "rig_ref": null,
+      "animation_map": {
+        "idle": null,
+        "run": null,
+        "lane_change_left": null,
+        "lane_change_right": null,
+        "jump": null,
+        "slide": null,
+        "hit": null,
+        "caught": null,
+        "celebrate": null
+      },
+      "movement_profile": "runner_default",
+      "hitbox_profile": "humanoid_runner",
+      "evidence_status": "character_identity_and_level_count_from_historical_catalog; assets_not_yet_revalidated"
+    },
+    {
+      "id": "tweety",
+      "display_name": "Tweety",
+      "role": "playable_runner",
+      "associated_level_slots": 8,
+      "model_ref": null,
+      "rig_ref": null,
+      "animation_map": {
+        "idle": null,
+        "run": null,
+        "lane_change_left": null,
+        "lane_change_right": null,
+        "jump": null,
+        "slide": null,
+        "hit": null,
+        "caught": null,
+        "celebrate": null
+      },
+      "movement_profile": "runner_default",
+      "hitbox_profile": "humanoid_runner",
+      "evidence_status": "character_identity_and_level_count_from_historical_catalog; assets_not_yet_revalidated"
+    },
+    {
+      "id": "daffy_duck",
+      "display_name": "Daffy Duck",
+      "role": "playable_runner",
+      "associated_level_slots": 8,
+      "model_ref": null,
+      "rig_ref": null,
+      "animation_map": {
+        "idle": null,
+        "run": null,
+        "lane_change_left": null,
+        "lane_change_right": null,
+        "jump": null,
+        "slide": null,
+        "hit": null,
+        "caught": null,
+        "celebrate": null
+      },
+      "movement_profile": "runner_default",
+      "hitbox_profile": "humanoid_runner",
+      "evidence_status": "character_identity_and_level_count_from_historical_catalog; assets_not_yet_revalidated"
+    },
+    {
+      "id": "wile_e_coyote",
+      "display_name": "Wile E. Coyote",
+      "role": "playable_runner",
+      "associated_level_slots": 7,
+      "model_ref": null,
+      "rig_ref": null,
+      "animation_map": {
+        "idle": null,
+        "run": null,
+        "lane_change_left": null,
+        "lane_change_right": null,
+        "jump": null,
+        "slide": null,
+        "hit": null,
+        "caught": null,
+        "celebrate": null
+      },
+      "movement_profile": "runner_default",
+      "hitbox_profile": "humanoid_runner",
+      "evidence_status": "character_identity_and_level_count_from_historical_catalog; assets_not_yet_revalidated"
+    },
+    {
+      "id": "speedy_gonzales",
+      "display_name": "Speedy Gonzales",
+      "role": "playable_runner",
+      "associated_level_slots": 7,
+      "model_ref": null,
+      "rig_ref": null,
+      "animation_map": {
+        "idle": null,
+        "run": null,
+        "lane_change_left": null,
+        "lane_change_right": null,
+        "jump": null,
+        "slide": null,
+        "hit": null,
+        "caught": null,
+        "celebrate": null
+      },
+      "movement_profile": "runner_default",
+      "hitbox_profile": "humanoid_runner",
+      "evidence_status": "character_identity_and_level_count_from_historical_catalog; assets_not_yet_revalidated"
+    },
+    {
+      "id": "taz",
+      "display_name": "Taz",
+      "role": "playable_runner",
+      "associated_level_slots": 5,
+      "model_ref": null,
+      "rig_ref": null,
+      "animation_map": {
+        "idle": null,
+        "run": null,
+        "lane_change_left": null,
+        "lane_change_right": null,
+        "jump": null,
+        "slide": null,
+        "hit": null,
+        "caught": null,
+        "celebrate": null
+      },
+      "movement_profile": "runner_default",
+      "hitbox_profile": "humanoid_runner",
+      "evidence_status": "character_identity_and_level_count_from_historical_catalog; assets_not_yet_revalidated"
+    },
+    {
+      "id": "road_runner",
+      "display_name": "Road Runner",
+      "role": "playable_runner",
+      "associated_level_slots": 1,
+      "model_ref": null,
+      "rig_ref": null,
+      "animation_map": {
+        "idle": null,
+        "run": null,
+        "lane_change_left": null,
+        "lane_change_right": null,
+        "jump": null,
+        "slide": null,
+        "hit": null,
+        "caught": null,
+        "celebrate": null
+      },
+      "movement_profile": "runner_default",
+      "hitbox_profile": "humanoid_runner",
+      "evidence_status": "character_identity_and_level_count_from_historical_catalog; assets_not_yet_revalidated"
+    }
+  ]
+}
