@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "chasers": [
+    {
+      "id": "elmer_fudd",
+      "display_name": "Elmer Fudd",
+      "role": "chaser",
+      "catalog_occurrences": 17,
+      "model_ref": null,
+      "rig_ref": null,
+      "animation_map": {
+        "run": null,
+        "catch": null,
+        "stumble": null
+      },
+      "pressure_profile": {
+        "base_pressure": 1,
+        "catch_threshold": 100,
+        "recovery_rate": 0.4
+      },
+      "evidence_status": "historical_occurrence_count; per-level mapping needs source validation"
+    },
+    {
+      "id": "sylvester",
+      "display_name": "Sylvester",
+      "role": "chaser",
+      "catalog_occurrences": 15,
+      "model_ref": null,
+      "rig_ref": null,
+      "animation_map": {
+        "run": null,
+        "catch": null,
+        "stumble": null
+      },
+      "pressure_profile": {
+        "base_pressure": 1,
+        "catch_threshold": 100,
+        "recovery_rate": 0.4
+      },
+      "evidence_status": "historical_occurrence_count; per-level mapping needs source validation"
+    },
+    {
+      "id": "gossamer",
+      "display_name": "Gossamer",
+      "role": "chaser",
+      "catalog_occurrences": 8,
+      "model_ref": null,
+      "rig_ref": null,
+      "animation_map": {
+        "run": null,
+        "catch": null,
+        "stumble": null
+      },
+      "pressure_profile": {
+        "base_pressure": 1,
+        "catch_threshold": 100,
+        "recovery_rate": 0.4
+      },
+      "evidence_status": "historical_occurrence_count; per-level mapping needs source validation"
+    },
+    {
+      "id": "road_runner",
+      "display_name": "Road Runner",
+      "role": "chaser",
+      "catalog_occurrences": 7,
+      "model_ref": null,
+      "rig_ref": null,
+      "animation_map": {
+        "run": null,
+        "catch": null,
+        "stumble": null
+      },
+      "pressure_profile": {
+        "base_pressure": 1,
+        "catch_threshold": 100,
+        "recovery_rate": 0.4
+      },
+      "evidence_status": "historical_occurrence_count; per-level mapping needs source validation"
+    },
+    {
+      "id": "wile_e_coyote",
+      "display_name": "Wile E. Coyote",
+      "role": "chaser",
+      "catalog_occurrences": 1,
+      "model_ref": null,
+      "rig_ref": null,
+      "animation_map": {
+        "run": null,
+        "catch": null,
+        "stumble": null
+      },
+      "pressure_profile": {
+        "base_pressure": 1,
+        "catch_threshold": 100,
+        "recovery_rate": 0.4
+      },
+      "evidence_status": "historical_occurrence_count; per-level mapping needs source validation"
+    }
+  ]
+}
