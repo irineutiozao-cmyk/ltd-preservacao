@@ -54,3 +54,21 @@ O workflow executa testes e, quando uma fonte estiver disponível no runner, pro
 ## Licença e direitos
 
 Projeto de preservação e análise técnica. Os arquivos originais e ativos do jogo podem permanecer sujeitos aos direitos de seus titulares. Não incluir conteúdo proprietário no repositório sem autorização.
+
+## Pacote de especificação para implementação
+
+A documentação e os dados estruturados para iniciar a reconstrução estão em:
+
+- `docs/VENICE_HANDOFF.md`: instruções de implementação e critérios de entrega para o agente.
+- `docs/GAMEPLAY_SPEC.md`: loop de jogo, controles, movimento, obstáculos, perseguição, pontuação e UI.
+- `docs/LEVEL_CATALOG.md`: distribuição histórica das 48 fases e regra de rastreabilidade.
+- `docs/CHARACTER_ANIMATION_DOSSIER.md`: sete corredores, cinco perseguidores e inventário histórico de 276 clips.
+- `docs/TECHNICAL_ARCHITECTURE.md`: arquitetura de referência Godot 4, módulos, contratos de dados, performance e testes.
+- `docs/ASSET_RECOVERY_AND_MAPPING.md`: classificação dos formatos, pipeline de conversão e manifesto de assets.
+- `data/levels.json`: 48 definições jogáveis de reconstrução, com objetivos, dificuldade, obstáculos e progressão.
+- `data/characters.json`: registro dos sete corredores.
+- `data/chasers.json`: registro dos cinco perseguidores.
+- `data/obstacles.json`: catálogo inicial de famílias de obstáculos.
+- `tests/test_game_data.py`: valida as 48 fases e as contagens históricas.
+
+Os dados estruturados permitem começar a implementação do jogo sem aguardar a importação dos assets. Os nomes de fase, associação individual de perseguidores, cenários e parâmetros de balanceamento são reconstruções técnicas, não uma transcrição comprovada do jogo original. Os arquivos proprietários continuam fora deste repositório.
