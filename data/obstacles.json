@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "obstacles": [
+    {
+      "id": "lane_block",
+      "family": "FULL_LANE",
+      "response": "change_lane",
+      "telegraph_seconds": 1.4
+    },
+    {
+      "id": "jump_obstacle",
+      "family": "BLOCK_LOW",
+      "response": "jump",
+      "telegraph_seconds": 1.4
+    },
+    {
+      "id": "slide_obstacle",
+      "family": "OVERHEAD",
+      "response": "slide",
+      "telegraph_seconds": 1.4
+    },
+    {
+      "id": "moving_hazard",
+      "family": "MOVING",
+      "response": "change_lane_or_time_action",
+      "telegraph_seconds": 1.8
+    },
+    {
+      "id": "gap_section",
+      "family": "GAP",
+      "response": "jump_or_alternate_lane",
+      "telegraph_seconds": 1.8
+    }
+  ]
+}
